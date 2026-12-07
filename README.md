@@ -21,22 +21,22 @@ jobs:
   build:
     runs-on: macos-26
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
       
       - run: npm install 
       
-      - uses: PlatanoLabs/eas-build-action@v0.1.0
+      - uses: PlatanoLabs/eas-build-action@v0.1.1
         id: build
         with:
           expo-token: ${{ secrets.EXPO_TOKEN }}
           platform: ios
           profile: production
       
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ios-build
           path: ${{ steps.build.outputs.build-path }}
@@ -50,6 +50,7 @@ jobs:
 | `platform` | ✅ | | `ios` or `android` |
 | `profile` | ✅ | | EAS build profile name |
 | `disable-ccache` | | `false` | Disable ccache for iOS builds |
+| `eas-cli-version` | | `latest` | `eas-cli` version or dist-tag to run (e.g. `28.2.0`) |
 | `working-directory` | | `.` | Project directory |
 
 ## Outputs

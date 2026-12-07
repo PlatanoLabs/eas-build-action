@@ -15,6 +15,10 @@ inputs:
     description: "Disable ccache for the build."
     required: false
     default: "false"
+  eas-cli-version:
+    description: "The eas-cli version (or dist-tag) to use, e.g. 28.2.0."
+    required: false
+    default: "latest"
   working-directory:
     description: "The working directory for the build."
     required: false
@@ -57,7 +61,7 @@ runs:
 
     - name: 📦 Cache ccache
       if: inputs.platform == 'ios' && inputs.disable-ccache != 'true'
-      uses: actions/cache@v4
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/Library/Caches/ccache
         key: ${{ runner.os }}-ccache-${{ github.sha }}
@@ -66,7 +70,7 @@ runs:
 
     - name: 📦 Cache Pods
       if: inputs.platform == 'ios'
-      uses: actions/cache@v4
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/Library/Caches/CocoaPods
         key: ${{ runner.os }}-pods-${{ hashFiles('**/package-lock.json', '**/yarn.lock', '**/pnpm-lock.yaml', '**/bun.lockb', '**/npm-shrinkwrap.json') }}
@@ -87,6 +91,7 @@ runs:
         EAS_LOCAL_BUILD_WORKINGDIR: ${{ env.BUILD_WORKING_DIRECTORY }}
         COCOAPODS_PARALLEL_CODE_SIGN: true
         COMPILER_INDEX_STORE_ENABLE: NO
+        EAS_CLI_VERSION: ${{ inputs.eas-cli-version }}
         USE_CCACHE: ${{ inputs.disable-ccache != 'true' && '1' || '0' }}
       run: |
         # Add ccache compiler wrappers to PATH if enabled
@@ -94,7 +99,7 @@ runs:
           export PATH="$(brew --prefix)/opt/ccache/libexec:$PATH"
         fi
 
-        npx eas-cli@latest build --local \
+        npx --yes "eas-cli@${EAS_CLI_VERSION}" build --local \
           --non-interactive \
           --output=${{ env.BUILD_PATH }} \
           --platform=${{ inputs.platform }} \
