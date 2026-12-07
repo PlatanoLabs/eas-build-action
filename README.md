@@ -29,7 +29,7 @@ jobs:
       
       - run: npm install 
       
-      - uses: PlatanoLabs/eas-build-action@v0.1.1
+      - uses: PlatanoLabs/eas-build-action@v0.2.0
         id: build
         with:
           expo-token: ${{ secrets.EXPO_TOKEN }}
